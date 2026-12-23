@@ -47,11 +47,3 @@ CREATE NONCLUSTERED INDEX [IX_Review_product]
 	ON [PRIMARY]
 GO
 
-
--- Fix check constraint by dropping and recreating
-ALTER TABLE [dbo].[Reviews]
-DROP CONSTRAINT [PK_Reviews_reviewID]; -- drop only if needed for dependency
-ALTER TABLE [dbo].[Reviews]
-ADD CONSTRAINT CK_Reviews_Rating CHECK (rating BETWEEN 1 AND 5);
-GO
-
