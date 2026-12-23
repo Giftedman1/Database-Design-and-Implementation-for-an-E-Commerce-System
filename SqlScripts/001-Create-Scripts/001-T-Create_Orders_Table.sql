@@ -18,7 +18,7 @@ CREATE TABLE [dbo].[Orders](
 	[address_id]			[int]						NOT NULL,
 	[order_date]			[datetime]					NOT NULL,
 	[order_status]			[nvarchar](20)				NOT NULL,
-	[shipping_method_id]	[nvarchar](30)				NOT NULL,
+	[shipping_method_id]	[int](30)					NOT NULL,
 
 	-- PK
 	CONSTRAINT [PK_Orders_order_id] PRIMARY KEY CLUSTERED 
@@ -37,7 +37,7 @@ CREATE TABLE [dbo].[Orders](
 
 	-- FK
 	CONSTRAINT [FK_Order_shipping_method_id] FOREIGN KEY([shipping_method_id])
-		REFERENCES [dbo].[ShippingMethod] ([Shpping_method_id])
+		REFERENCES [dbo].[ShippingMethod] ([Shipping_method_id])
 	
 ) ON [PRIMARY] 
 GO
