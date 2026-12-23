@@ -16,7 +16,7 @@ CREATE VIEW vw_DeliveredOrdersByCategory
 AS
 SELECT 
     pc.category_name AS ProductCategory,
-    COUNT(o.order_id) AS DeliveredOrderCount
+    COUNT(DISTINCT o.order_id) AS DeliveredOrderCount
 FROM dbo.Orders o
 INNER JOIN dbo.OrderDetails od ON o.order_id = od.order_id
 INNER JOIN dbo.Products p ON od.product_id = p.product_id
