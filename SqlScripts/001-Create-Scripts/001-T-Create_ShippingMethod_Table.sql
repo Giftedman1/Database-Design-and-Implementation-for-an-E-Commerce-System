@@ -13,7 +13,7 @@ GO
    ============================================================ */
 
 CREATE TABLE [dbo].[shippingMethod] (
-    [shipping_method_id]    [int] IDENTITY(1,1)     NOT NULL,
+    [Shipping_method_id]    [int] IDENTITY(1,1)     NOT NULL,
     [method_name]           [NVARCHAR](100)         NOT NULL,
 
     -- PK
@@ -47,5 +47,5 @@ GO
 -- Constraint: Only allow certain values
 ALTER TABLE dbo.ShippingMethod 
 ADD CONSTRAINT CK_Method_Name_Allowed 
-    CHECK (payment_method IN ('Air Freight', 'Sea Freight', 'Land Freight', 'Courier'));
+    CHECK (method_name IN ('Air Freight', 'Sea Freight', 'Land Freight', 'Courier'));
 GO
