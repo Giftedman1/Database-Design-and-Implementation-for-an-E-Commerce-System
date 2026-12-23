@@ -18,7 +18,7 @@ CREATE TABLE [dbo].[Orders](
 	[address_id]			[int]						NOT NULL,
 	[order_date]			[datetime]					NOT NULL,
 	[order_status]			[nvarchar](20)				NOT NULL,
-	[shipping_method_id]	[int](30)					NOT NULL,
+	[shipping_method_id]	[int]					NOT NULL,
 
 	-- PK
 	CONSTRAINT [PK_Orders_order_id] PRIMARY KEY CLUSTERED 
