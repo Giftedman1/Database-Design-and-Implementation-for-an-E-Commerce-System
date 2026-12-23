@@ -42,7 +42,7 @@ GO
 ------------- Rule 1: CategoryName must not be empty--------------
 ALTER TABLE dbo.ProductCategory 
 ADD CONSTRAINT CK_ProductCategory_NotEmpty
-    CHECK (LEN(LTRIM(RTRIM(category_nameCategoryName))) > 0);
+    CHECK (LEN(LTRIM(RTRIM(category_name))) > 0);
 GO
 
 ---------- Rule 2: Only allow specific values---------------
