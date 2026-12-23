@@ -27,4 +27,4 @@ LEFT JOIN dbo.Customers c ON o.customer_id = c.customer_id
 GROUP BY o.order_id, o.order_date, o.order_status, o.customer_id, c.full_name;
 GO
 
-SELECT * FROM vw_CustomerOrderSummary;
+SELECT * FROM dbo.vw_OrderSummary;
