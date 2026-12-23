@@ -9,7 +9,7 @@ GO
 
 -----------------------------------------------------------
 --===============| TRIGGER 3: trg_Update Inventory On OrderStatus |===============--
--- Automatically update product stock levels when an order’s status changes.
+-- Automatically update product stock levels when an orderâ€™s status changes.
           -- When order is "Shipped" - Decrease stock
            --When order is "Cancelled" - Increase stock
 -----------------------------------------------------------
@@ -39,3 +39,6 @@ BEGIN
         INNER JOIN dbo.OrderDetails od ON inv.product_id = od.product_id
         INNER JOIN INSERTED i ON od.order_id = i.order_id
         WHERE i.order_status = 'Cancelled';
+    END;
+END;
+GO
