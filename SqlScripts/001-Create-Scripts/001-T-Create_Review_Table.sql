@@ -1,7 +1,6 @@
 USE [GlobalGadgets]
 GO
 
-/****** Object:  Table [dbo].[Reviews]   Purpose: Stores product reviews from customers **/
 SET ANSI_NULLS ON
 GO
 
@@ -10,40 +9,33 @@ GO
 
 -----------------------------------------------------------
 --===============| Create Reviews Table |===============--
+-- Purpose: Stores customer reviews for individual orders.
+-----------------------------------------------------------
 
 CREATE TABLE [dbo].[Reviews](
-	[review_id]		[int] IDENTITY (1,1)	NOT NULL,
-	[customer_id]	[int]					NOT NULL,
-	[product_id]	[int]					NOT NULL,
-	[rating]		[int]					NOT NULL CHECK (Rating BETWEEN 1 AND 5),
-	[comment]		[nvarchar](MAX)			NULL,
-	[review_date]	[datetime]				NOT NULL DEFAULT SYSUTCDATETIME(),
+    [review_id]     [int] IDENTITY (1,1)    NOT NULL,
+    [order_id]      [int]                   NOT NULL,
+    [rating]        [int]                   NOT NULL,
+    [comment]       [nvarchar](MAX)         NULL,
+    [review_date]   [datetime]              NOT NULL DEFAULT SYSUTCDATETIME(),
 
-	-- PK
-	CONSTRAINT [PK_Reviews_reviewID] PRIMARY KEY CLUSTERED 
-		([review_id] ASC)
-		WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) 
-		ON [PRIMARY],
-	
-	-- FK
-	CONSTRAINT [FK_Reviews_customer] FOREIGN KEY([customer_id])
-		REFERENCES [dbo].[Customers] ([customer_id]),
+    -- Primary Key
+    CONSTRAINT [PK_Reviews_reviewID] PRIMARY KEY CLUSTERED
+        ([review_id] ASC)
+        ON [PRIMARY],
 
-	-- FK
-	CONSTRAINT [FK_Reviews_Product] FOREIGN KEY([product_id])
-		REFERENCES [dbo].[Products] ([product_id])
-	
-) ON [PRIMARY] 
+    -- Foreign Key
+    CONSTRAINT [FK_Reviews_Orders]
+        FOREIGN KEY ([order_id])
+        REFERENCES [dbo].[Orders] ([order_id]),
+
+    -- Check Constraint
+    CONSTRAINT [CK_Reviews_Rating]
+        CHECK ([rating] BETWEEN 1 AND 5),
+
+    -- Unique Constraint: One review per order
+    CONSTRAINT [UQ_Reviews_Order]
+        UNIQUE ([order_id])
+
+) ON [PRIMARY]
 GO
-
-
---------------------------------------------------------------------------
---===============| Create Nonclustered Index for product_id |===============--
-
-CREATE NONCLUSTERED INDEX [IX_Review_product] 
-	ON [dbo].[Reviews]
-	([product_id] ASC)
-	WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) 
-	ON [PRIMARY]
-GO
-
