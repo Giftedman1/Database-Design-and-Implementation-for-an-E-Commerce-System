@@ -56,10 +56,6 @@ GO
 CREATE NONCLUSTERED INDEX IX_Payments_PaymentMethodID 
     ON dbo.Payments(payment_method_id);
 GO
--- Add index for payment_method_id
-CREATE NONCLUSTERED INDEX IX_Payments_MethodID
-    ON [dbo].[Payments]([payment_method_id]);
-GO
 
 --=========| Adding CHECK Constraints |===============--
 ALTER TABLE dbo.Payments
